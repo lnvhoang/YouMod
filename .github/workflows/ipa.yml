@@ -44,7 +44,7 @@ on:
 
       ytuhd:
         description: "Integrate YTUHD"
-        default: true
+        default: false
         required: false
         type: boolean
 
@@ -307,14 +307,7 @@ jobs:
           make clean package DEBUG=0 FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
           mv packages/*.deb ${{ github.workspace }}/youpip.deb
 
-      - name: Build YTUHD
-        if: ${{ inputs.ytuhd }}
-        run: |
-          cd YTUHD
-          brew install meson ninja
-          make libvpx dav1d
-          make clean package DEBUG=0 FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless SIDELOAD=1
-          mv packages/*.deb ${{ github.workspace }}/ytuhd.deb
+    
 
       - name: Build Return-YouTube-Dislikes
         if: ${{ inputs.ryd }}
