@@ -92,7 +92,7 @@ on:
 
       ytshare:
         description: "Integrate youtube-native-share"
-        default: true
+        default: false
         required: false
         type: boolean
 
